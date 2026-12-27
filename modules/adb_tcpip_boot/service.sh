@@ -47,6 +47,8 @@ start_at_boot() {
 }
 
 # The log stays in the module folder because only root can write there.
+# KernelSU can run this script twice in one boot. Append, so that the second run
+# does not write over the first one.
 LOG="$MODDIR/boot.log"
 ( : > "$LOG" ) 2>/dev/null || LOG=/dev/null
-start_at_boot > "$LOG" 2>&1
+start_at_boot >> "$LOG" 2>&1
